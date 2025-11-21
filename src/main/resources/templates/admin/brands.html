@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::content})}">
+<head>
+    <title>Управление Брендами</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <h1>Управление Брендами</h1>
+        <div th:if="${param.error}" class="alert alert-danger" th:text="${param.error}"></div>
+        <a href="/admin/brands/new" class="btn btn-success mb-3">Добавить Бренд</a>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Название</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="brand : ${brands}">
+                    <td th:text="${brand.id}">1</td>
+                    <td th:text="${brand.name}">Nike</td>
+                    <td>
+                        <a th:href="@{/admin/brands/edit/{id}(id=${brand.id})}" class="btn btn-sm btn-primary">Редактировать</a>
+                        <a th:href="@{/admin/brands/delete/{id}(id=${brand.id})}" class="btn btn-sm btn-danger" onclick="return confirm('Вы уверены?')">Удалить</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

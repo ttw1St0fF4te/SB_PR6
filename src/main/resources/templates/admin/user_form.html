@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::content})}">
+<head>
+    <title>Редактирование Пользователя</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <h1>Редактирование Пользователя</h1>
+        <form th:action="@{/admin/users}" th:object="${user}" method="post">
+            <input type="hidden" th:field="*{id}">
+            <input type="hidden" th:field="*{password}"> <!-- Keep existing password hash if not changing -->
+            
+            <div class="mb-3">
+                <label class="form-label">Имя пользователя</label>
+                <input type="text" class="form-control" th:field="*{username}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Роль</label>
+                <select class="form-select" th:field="*{role}">
+                    <option value="USER">USER</option>
+                    <option value="MANAGER">MANAGER</option>
+                    <option value="ADMIN">ADMIN</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+            <a href="/admin/users" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</body>
+</html>

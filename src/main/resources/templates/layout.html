@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:fragment="layout(title, content)">
+<head>
+    <meta charset="UTF-8">
+    <title th:replace="${title}">Магазин Одежды</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <i class="bi bi-shop"></i> Магазин Одежды
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Главная</a>
+                </li>
+                
+                <!-- Admin Links -->
+                <li class="nav-item dropdown" sec:authorize="hasRole('ADMIN')">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        Администрирование
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="/admin/users">Пользователи</a></li>
+                        <li><a class="dropdown-item" href="/admin/categories">Категории</a></li>
+                        <li><a class="dropdown-item" href="/admin/brands">Бренды</a></li>
+                        <li><a class="dropdown-item" href="/admin/sizes">Размеры</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="/admin/orders">Все Заказы</a></li>
+                    </ul>
+                </li>
+
+                <!-- Manager Links -->
+                <li class="nav-item dropdown" sec:authorize="hasRole('MANAGER')">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        Управление
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="/manager/products">Товары</a></li>
+                        <li><a class="dropdown-item" href="/manager/stocks">Склад</a></li>
+                    </ul>
+                </li>
+                
+                <!-- User Links -->
+                <li class="nav-item" sec:authorize="hasRole('USER')">
+                    <a class="nav-link" href="/orders">Мои Заказы</a>
+                </li>
+            </ul>
+            
+            <div class="d-flex align-items-center">
+                <div sec:authorize="isAuthenticated()" class="me-3">
+                    <span class="navbar-text me-2">Привет, <strong sec:authentication="name">User</strong></span>
+                    <form th:action="@{/logout}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Выйти</button>
+                    </form>
+                </div>
+                <div sec:authorize="!isAuthenticated()">
+                    <a href="/login" class="btn btn-outline-primary me-2">Войти</a>
+                    <a href="/register" class="btn btn-primary">Регистрация</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container main-content">
+    <div th:replace="${content}"></div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <h5>Магазин Одежды</h5>
+                <p class="text-muted small">Лучшая одежда для вас. Качество и стиль в каждой детали.</p>
+            </div>
+            <div class="col-md-3">
+                <h6>Навигация</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="/">Главная</a></li>
+                    <li><a href="/login">Войти</a></li>
+                    <li><a href="/register">Регистрация</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h6>Контакты</h6>
+                <ul class="list-unstyled small">
+                    <li>Email: info@shop.com</li>
+                    <li>Tel: +7 (999) 123-45-67</li>
+                </ul>
+            </div>
+        </div>
+        <hr class="border-secondary mt-3 mb-3">
+        <div class="text-center small text-muted">
+            &copy; 2025 Магазин Одежды. Все права защищены.
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::content})}">
+<head>
+    <title>Ошибка</title>
+</head>
+<body>
+    <div th:fragment="content" class="text-center py-5">
+        <div class="card shadow-lg border-0 mx-auto" style="max-width: 600px;">
+            <div class="card-body p-5">
+                <h1 class="display-1 text-danger fw-bold mb-4">Oops!</h1>
+                <h2 class="h4 mb-4">Что-то пошло не так</h2>
+                
+                <div class="alert alert-light border mb-4" th:if="${status}">
+                    <span class="fw-bold text-muted">Код ошибки:</span>
+                    <span class="text-danger" th:text="${status}">500</span>
+                </div>
+                
+                <p class="text-muted mb-4" th:if="${message}" th:text="${message}">
+                    Произошла непредвиденная ошибка. Пожалуйста, попробуйте позже.
+                </p>
+                <p class="text-muted mb-4" th:unless="${message}">
+                    Произошла непредвиденная ошибка. Пожалуйста, попробуйте позже.
+                </p>
+
+                <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+                    <a href="/" class="btn btn-primary btn-lg px-4 gap-3">На Главную</a>
+                    <a href="javascript:history.back()" class="btn btn-outline-secondary btn-lg px-4">Назад</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

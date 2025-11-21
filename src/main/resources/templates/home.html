@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::content})}">
+<head>
+    <title>Главная</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <h1>Добро пожаловать в наш Магазин Одежды</h1>
+        
+        <div th:if="${param.error}" class="alert alert-danger" th:text="${param.error}"></div>
+
+        <div class="row">
+            <div class="col-md-4 mb-4" th:each="product : ${products}">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title" th:text="${product.name}">Product Name</h5>
+                        <p class="card-text" th:text="${product.description}">Description</p>
+                        <p class="card-text">Цена: <span th:text="${product.price}">0.00</span> руб.</p>
+                        <form th:action="@{/order}" method="post" sec:authorize="hasRole('USER')">
+                            <input type="hidden" name="productId" th:value="${product.id}">
+                            
+                            <div class="mb-3">
+                                <select name="sizeId" class="form-select" required>
+                                    <option value="" disabled selected>Выберите размер</option>
+                                    <option th:each="stock : ${product.stocks}" 
+                                            th:value="${stock.size.id}" 
+                                            th:text="${stock.size.name} + ' (в наличии: ' + ${stock.quantity} + ')'"
+                                            th:if="${stock.quantity > 0}">
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="d-flex align-items-center gap-2">
+                                <input type="number" name="quantity" value="1" min="1" class="form-control" style="width: 80px;">
+                                <button type="submit" class="btn btn-primary w-100">Купить</button>
+                            </div>
+                        </form>
+                        <span sec:authorize="!hasRole('USER')" class="text-muted">Войдите как Пользователь, чтобы купить</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

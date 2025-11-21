@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::content})}">
+<head>
+    <title>Форма Категории</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <h1>Форма Категории</h1>
+        <form th:action="@{/admin/categories}" th:object="${category}" method="post">
+            <input type="hidden" th:field="*{id}">
+            
+            <div class="mb-3">
+                <label class="form-label">Название</label>
+                <input type="text" class="form-control" th:field="*{name}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+            <a href="/admin/categories" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</body>
+</html>
